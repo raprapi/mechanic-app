@@ -1,0 +1,361 @@
+:root {
+  /* Color tokens — workshop-at-night palette, not the usual cream/terracotta or dark/neon defaults */
+  --ink-navy: #12233B;      /* primary dark surface — workshop-at-night */
+  --steel: #4B5762;         /* secondary surface / borders */
+  --steel-soft: #7C8892;    /* muted text on dark */
+  --paper: #F6F4EE;         /* ticket paper background */
+  --paper-dim: #EDEAE1;
+  --hazard: #F2B705;        /* safety-yellow accent — signage, not decoration */
+  --hazard-deep: #C99000;
+  --ok-green: #3E8E5A;
+  --warn-red: #C4432B;
+  --text-dark: #16202B;
+
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  --radius: 3px;
+  --shadow-ticket: 0 2px 0 rgba(18,35,59,0.06), 0 8px 24px rgba(18,35,59,0.10);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--ink-navy);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--hazard);
+  outline-offset: 2px;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 40px),
+    var(--ink-navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 48px;
+}
+
+/* Top nav — reads like a shop sign */
+.shop-nav {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 20px 14px;
+}
+
+.shop-nav .brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-size: 1.35rem;
+  color: var(--paper);
+  text-transform: uppercase;
+  text-decoration: none;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.shop-nav .brand .dot {
+  color: var(--hazard);
+}
+
+.shop-nav .links {
+  display: flex;
+  gap: 18px;
+}
+
+.shop-nav .links a {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--steel-soft);
+  text-decoration: none;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+}
+
+.shop-nav .links a.active,
+.shop-nav .links a:hover {
+  color: var(--hazard);
+  border-bottom-color: var(--hazard);
+}
+
+/* Ticket card — the signature element used across every page */
+.ticket {
+  width: 100%;
+  max-width: 720px;
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-ticket);
+  position: relative;
+  margin: 10px 20px;
+  overflow: hidden;
+}
+
+.ticket::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--hazard) 0 14px, var(--ink-navy) 14px 20px);
+}
+
+.ticket-body {
+  padding: 30px 28px 26px;
+}
+
+.ticket-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel);
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.ticket h1, .ticket h2 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--ink-navy);
+  margin: 0 0 4px;
+}
+
+.ticket h1 { font-size: 1.7rem; }
+.ticket h2 { font-size: 1.2rem; }
+
+.ticket .subtitle {
+  color: var(--steel);
+  font-size: 0.92rem;
+  margin: 0 0 22px;
+}
+
+/* Perforated divider between ticket sections — echoes a torn claim-check stub */
+.perforation {
+  border: none;
+  border-top: 2px dashed var(--steel-soft);
+  margin: 22px 0;
+  opacity: 0.5;
+}
+
+.field-group { margin-bottom: 18px; }
+
+.field-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-navy);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.field-input,
+.field-textarea,
+.field-select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid #D8D3C6;
+  border-radius: var(--radius);
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  color: var(--text-dark);
+}
+
+.field-textarea { resize: vertical; min-height: 96px; }
+
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--steel);
+  margin-top: 5px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.92rem;
+  padding: 13px 22px;
+  border-radius: var(--radius);
+  border: none;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--hazard);
+  color: var(--ink-navy);
+}
+.btn-primary:hover { filter: brightness(1.05); }
+.btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--steel-soft);
+  color: var(--ink-navy);
+}
+
+.btn-block { width: 100%; }
+
+.status-banner {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  margin-bottom: 18px;
+}
+.status-banner.error { background: #FBE7E2; color: var(--warn-red); border: 1px solid #F2C6B9; }
+.status-banner.ok { background: #E4F2E9; color: var(--ok-green); border: 1px solid #BFDECB; }
+
+/* Stepper — the status tracker, styled like stamped stages on a work order */
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 4px;
+}
+
+.step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 50%;
+  width: 100%;
+  height: 3px;
+  background: #DDD7C8;
+  z-index: 0;
+}
+
+.step.done:not(:last-child)::after { background: var(--hazard); }
+
+.step .dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #DDD7C8;
+  margin: 0 auto 8px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--steel);
+}
+
+.step.done .dot { border-color: var(--hazard); background: var(--hazard); color: var(--ink-navy); }
+.step.current .dot { border-color: var(--ink-navy); box-shadow: 0 0 0 4px rgba(18,35,59,0.08); }
+
+.step .label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--steel);
+}
+.step.done .label, .step.current .label { color: var(--ink-navy); }
+
+.job-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #E5E1D5;
+}
+.job-row:last-child { border-bottom: none; }
+
+.job-id {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--steel);
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+.badge.submitted { background: #E9E4F4; color: #5B3FA0; }
+.badge.review { background: #FDEDCB; color: var(--hazard-deep); }
+.badge.quoted { background: #DCEBFB; color: #1F5FA8; }
+.badge.progress { background: #FDE3D4; color: #B0521F; }
+.badge.done { background: #E4F2E9; color: var(--ok-green); }
+
+.ai-summary-box {
+  background: #FBFAF6;
+  border: 1.5px solid var(--hazard);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin: 16px 0;
+}
+.ai-summary-box .ai-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--hazard-deep);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.photo-thumb {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1.5px solid #DDD7C8;
+}
+
+@media (max-width: 480px) {
+  .ticket-body { padding: 22px 18px; }
+  .shop-nav .links { gap: 12px; }
+}
